@@ -4,17 +4,20 @@ NAD_BUILD_TYPE := FE
 NAD_OTA_BRANCH := 10
 
 # Signing
-ifeq (user,$(TARGET_BUILD_VARIANT))
+ifneq (,$(filter user userdebug,$(TARGET_BUILD_VARIANT)))
 ifneq (,$(wildcard vendor/nusantara/signing/keys/releasekey.pk8))
 PRODUCT_DEFAULT_DEV_CERTIFICATE := vendor/nusantara/signing/keys/releasekey
 PRODUCT_DEFAULT_PROPERTY_OVERRIDES += ro.oem_unlock_supported=1
 endif
+
 ifneq (,$(wildcard vendor/nusantara/signing/keys/verity.pk8))
 PRODUCT_VERITY_SIGNING_KEY := vendor/nusantara/signing/keys/verity
 endif
+
 ifneq (,$(wildcard vendor/nusantara/signing/keys/otakey.x509.pem))
 PRODUCT_OTA_PUBLIC_KEYS := vendor/nusantara/signing/keys/otakey.x509.pem
 endif
+
 BUILD_TIME := $(shell date -u +%H%M)-signed
 else
 BUILD_TIME := $(shell date -u +%H%M)-unsigned
